@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- Adapte la page à la largeur du téléphone -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Évite que Google indexe ce livret de démo -->
+<meta name="robots" content="noindex">
+<title>Le Studio du Château – Livret d'accueil</title>
+
+<!-- Police Google (optionnelle) : si pas d'internet, la page utilise les polices du téléphone -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* =====================================================================
+     STYLE (couleurs, tailles, mise en page)
+     Pour changer les couleurs du livret, modifie seulement les variables ci-dessous.
+     ===================================================================== */
+  :root {
+    --fond: #faf6ef;          /* fond de la page (crème) */
+    --carte: #ffffff;         /* fond des cartes */
+    --texte: #2f2a26;         /* texte principal */
+    --texte-doux: #6f665e;    /* texte secondaire */
+    --accent: #b5654a;        /* couleur principale (terracotta) */
+    --accent-fonce: #8e4a34;
+    --accent-clair: #f6e6dd;  /* fond clair terracotta */
+    --vert: #4f6b52;          /* vert forêt */
+    --vert-clair: #e6eee4;
+    --bordure: #ece3d6;
+    --ombre: 0 4px 18px rgba(80, 55, 35, 0.08);
+    --rayon: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 600; margin: 0; }
+  a { color: var(--accent-fonce); }
+
+  /* Conteneur centré (max 560px : joli aussi sur ordinateur) */
+  .page { max-width: 560px; margin: 0 auto; }
+
+  /* ---------- Bandeau du haut (titre + bouton FR/EN) ---------- */
+  .haut {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 246, 239, 0.94);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--bordure);
+  }
+  .haut-ligne {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px 6px;
+  }
+  .haut-titre { font-family: "Fraunces", Georgia, serif; font-size: 17px; font-weight: 600; }
+  .btn-langue {
+    border: 1px solid var(--accent); background: #fff; color: var(--accent-fonce);
+    font: inherit; font-weight: 600; font-size: 14px;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  }
+
+  /* ---------- Menu de navigation rapide (défile horizontalement) ---------- */
+  .menu {
+    display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 10px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu a {
+    flex: 0 0 auto; text-decoration: none; white-space: nowrap;
+    font-size: 14px; font-weight: 500; color: var(--texte);
+    background: #fff; border: 1px solid var(--bordure);
+    padding: 7px 13px; border-radius: 999px;
+  }
+  .menu a:active { background: var(--accent-clair); }
+
+  /* ---------- En-tête de bienvenue (grand visuel) ---------- */
+  .hero {
+    margin: 16px 16px 0;
+    padding: 28px 22px 26px;
+    border-radius: 24px;
+    color: #fff;
+    background: linear-gradient(150deg, #b5654a 0%, #9a5240 45%, #4f6b52 100%);
+    box-shadow: var(--ombre);
+    position: relative; overflow: hidden;
+  }
+  .hero::after { /* décor : grand cercle discret */
+    content: ""; position: absolute; right: -50px; top: -50px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.10);
+  }
+  .etiquette {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; background: rgba(255, 255, 255, 0.18);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .hero h1 { font-size: 32px; line-height: 1.15; }
+  .hero p { margin: 10px 0 0; opacity: .95; }
+  .hero-lieu { font-size: 15px; }
+
+  /* ---------- Sections et cartes ---------- */
+  section { padding: 26px 16px 0; }
+  .titre-section { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .titre-section .icone {
+    width: 40px; height: 40px; border-radius: 12px; flex: 0 0 auto;
+    display: grid; place-items: center; font-size: 21px;
+    background: var(--accent-clair);
+  }
+  .titre-section h2 { font-size: 23px; }
+
+  .carte {
+    background: var(--carte); border: 1px solid var(--bordure);
+    border-radius: var(--rayon); box-shadow: var(--ombre);
+    padding: 16px 18px; margin-bottom: 12px;
+  }
+  .carte h3 { font-size: 17px; margin-bottom: 4px; }
+  .carte p { margin: 6px 0; }
+  .doux { color: var(--texte-doux); }
+  .petit { font-size: 13.5px; }
+
+  /* Listes */
+  ul.propre { list-style: none; padding: 0; margin: 6px 0 0; }
+  ul.propre li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--bordure); }
+  ul.propre li:last-child { border-bottom: 0; }
+  ul.propre li .puce { flex: 0 0 auto; }
+
+  /* Infos "étiquette : valeur" (horaires, etc.) */
+  .info { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--bordure); }
+  .info:last-child { border-bottom: 0; }
+  .info .valeur { font-weight: 600; text-align: right; }
+
+  /* ---------- Wifi ---------- */
+  .wifi-ligne { background: var(--fond); border: 1px dashed #d9cbb8; border-radius: 12px; padding: 10px 14px; margin-top: 10px; }
+  .wifi-ligne .label { font-size: 13px; color: var(--texte-doux); }
+  .wifi-ligne .valeur { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 19px; font-weight: 600; letter-spacing: .02em; word-break: break-all; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; margin-top: 12px; padding: 13px 16px;
+    border: 0; border-radius: 14px; cursor: pointer;
+    background: var(--accent); color: #fff; font: inherit; font-weight: 600; font-size: 16px;
+  }
+  .btn:active { background: var(--accent-fonce); }
+  .btn.ok { background: var(--vert); }
+
+  /* ---------- Checklist de départ ---------- */
+  .check { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--bordure); cursor: pointer; }
+  .check:last-child { border-bottom: 0; }
+  .check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--vert); flex: 0 0 auto; }
+  .check input:checked + span { text-decoration: line-through; color: var(--texte-doux); }
+
+  /* ---------- Équipements (liste dépliable) ---------- */
+  details { border-bottom: 1px dashed var(--bordure); }
+  details:last-child { border-bottom: 0; }
+  summary { list-style: none; cursor: pointer; padding: 12px 0; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "＋"; color: var(--accent); font-weight: 700; }
+  details[open] summary::after { content: "－"; }
+  details p, details ul { margin: 0 0 12px; color: var(--texte-doux); }
+
+  /* ---------- Bonnes adresses ---------- */
+  .lieu-tete { display: flex; gap: 12px; align-items: flex-start; }
+  .lieu-tete .icone { font-size: 26px; line-height: 1.2; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--vert); background: var(--vert-clair); padding: 2px 9px; border-radius: 999px; margin-bottom: 4px; }
+  .lien-maps {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    color: var(--accent-fonce); background: var(--accent-clair);
+    padding: 7px 12px; border-radius: 999px;
+  }
+
+  /* ---------- Numéros utiles ---------- */
+  .numero {
+    display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--texte);
+    background: var(--carte); border: 1px solid var(--bordure); border-radius: 16px;
+    padding: 12px 16px; margin-bottom: 10px; box-shadow: var(--ombre);
+  }
+  .numero .num { font-size: 22px; font-weight: 700; color: var(--accent-fonce); min-width: 64px; }
+  .numero .desc { flex: 1; }
+  .numero .desc strong { display: block; }
+  .numero .desc span { font-size: 13.5px; color: var(--texte-doux); }
+  .numero .tel { font-size: 20px; }
+  .numero.urgence .num { color: #b3261e; }
+
+  /* ---------- Pied de page ---------- */
+  footer { text-align: center; padding: 30px 16px 34px; color: var(--texte-doux); font-size: 13px; }
+  footer .bandeau {
+    display: inline-block; border: 1px dashed #d9cbb8; border-radius: 999px;
+    padding: 6px 14px; background: #fff;
+  }
+
+  /* Impression : on cache le menu et le bouton langue */
+  @media print { .haut, .btn { display: none; } }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <!-- =====================================================================
+       BANDEAU DU HAUT + MENU DE NAVIGATION
+       Chaque lien du menu pointe vers l'id d'une section (ex. href="#wifi")
+       ===================================================================== -->
+  <header class="haut">
+    <div class="haut-ligne">
+      <div class="haut-titre">🏡 Le Studio du Château</div>
+      <!-- Bouton FR/EN : voir le script tout en bas -->
+      <button class="btn-langue" id="btnLangue" type="button" aria-label="Changer de langue">🇬🇧 English</button>
+    </div>
+    <nav class="menu" aria-label="Navigation du livret">
+      <a href="#bienvenue"  data-fr="👋 Bienvenue"        data-en="👋 Welcome">👋 Bienvenue</a>
+      <a href="#wifi"       data-fr="📶 Wifi"             data-en="📶 Wi-Fi">📶 Wifi</a>
+      <a href="#arrivee"    data-fr="🔑 Arrivée / Départ" data-en="🔑 Check-in / Out">🔑 Arrivée / Départ</a>
+      <a href="#regles"     data-fr="📋 Règles"           data-en="📋 House rules">📋 Règles</a>
+      <a href="#equipements" data-fr="🛠️ Équipements"    data-en="🛠️ Amenities">🛠️ Équipements</a>
+      <a href="#transports" data-fr="🚆 Transports"       data-en="🚆 Transport">🚆 Transports</a>
+      <a href="#adresses"   data-fr="📍 Bonnes adresses"  data-en="📍 Local tips">📍 Bonnes adresses</a>
+      <a href="#urgences"   data-fr="🆘 Numéros utiles"   data-en="🆘 Useful numbers">🆘 Numéros utiles</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       GRAND VISUEL DE BIENVENUE
+       ===================================================================== -->
+  <div class="hero">
+    <span class="etiquette" data-fr="Livret d'accueil" data-en="Welcome guide">Livret d'accueil</span>
+    <h1>Le Studio du Château</h1>
+    <p class="hero-lieu">📍 Saint-Germain-en-Laye (78100)</p>
+    <p data-fr="Installez-vous, faites comme chez vous. Tout ce qu'il faut savoir pour votre séjour est ici. ✨"
+       data-en="Settle in and make yourself at home. Everything you need for your stay is right here. ✨">
+      Installez-vous, faites comme chez vous. Tout ce qu'il faut savoir pour votre séjour est ici. ✨
+    </p>
+  </div>
+
+  <!-- =====================================================================
+       1. BIENVENUE
+       ===================================================================== -->
+  <section id="bienvenue">
+    <div class="titre-section"><span class="icone">👋</span><h2 data-fr="Bienvenue" data-en="Welcome">Bienvenue</h2></div>
+    <div class="carte">
+      <p data-fr="Bonjour et bienvenue au Studio du Château !"
+         data-en="Hello and welcome to Le Studio du Château!">Bonjour et bienvenue au Studio du Château !</p>
+      <p data-fr="Nous sommes ravis de vous accueillir à Saint-Germain-en-Laye, ancienne ville royale aux portes de Paris, entre son château, sa grande terrasse et sa forêt. Ce livret rassemble toutes les infos pratiques pour profiter de votre séjour."
+         data-en="We are delighted to welcome you to Saint-Germain-en-Laye, a former royal town on the edge of Paris, between its château, its great terrace and its forest. This guide gathers all the practical information you need to enjoy your stay.">
+        Nous sommes ravis de vous accueillir à Saint-Germain-en-Laye, ancienne ville royale aux portes de Paris, entre son château, sa grande terrasse et sa forêt. Ce livret rassemble toutes les infos pratiques pour profiter de votre séjour.
+      </p>
+      <p data-fr="Si vous avez la moindre question, n'hésitez pas à nous écrire ou à nous appeler."
+         data-en="If you have any questions, feel free to message or call us.">
+        Si vous avez la moindre question, n'hésitez pas à nous écrire ou à nous appeler.
+      </p>
+      <!-- Prénom de l'hôte (FICTIF dans la démo) -->
+      <p style="margin-top:14px"><strong>Camille</strong><br>
+        <span class="doux petit" data-fr="Votre hôte" data-en="Your host">Votre hôte</span></p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. WIFI
+       Nom du réseau et mot de passe FICTIFS dans la démo.
+       ===================================================================== -->
+  <section id="wifi">
+    <div class="titre-section"><span class="icone">📶</span><h2 data-fr="Wifi" data-en="Wi-Fi">Wifi</h2></div>
+    <div class="carte">
+      <div class="wifi-ligne">
+        <div class="label" data-fr="Nom du réseau" data-en="Network name">Nom du réseau</div>
+        <!-- NOM DU RÉSEAU WIFI -->
+        <div class="valeur" id="wifiNom">StudioChateau_Guest</div>
+      </div>
+      <div class="wifi-ligne">
+        <div class="label" data-fr="Mot de passe" data-en="Password">Mot de passe</div>
+        <!-- MOT DE PASSE WIFI (c'est ce texte que le bouton copie) -->
+        <div class="valeur" id="wifiMdp">Bienvenue78!</div>
+      </div>
+      <button class="btn" id="btnCopier" type="button">📋 <span data-fr="Copier le mot de passe" data-en="Copy password">Copier le mot de passe</span></button>
+      <p class="doux petit" data-fr="Astuce : sur iPhone et Android, vous pouvez aussi scanner le QR code du wifi s'il est affiché dans le logement."
+         data-en="Tip: on iPhone and Android, you can also scan the Wi-Fi QR code if one is displayed in the apartment.">
+        Astuce : sur iPhone et Android, vous pouvez aussi scanner le QR code du wifi s'il est affiché dans le logement.
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. ARRIVÉE ET DÉPART (infos FICTIVES dans la démo)
+       ===================================================================== -->
+  <section id="arrivee">
+    <div class="titre-section"><span class="icone">🔑</span><h2 data-fr="Arrivée et départ" data-en="Check-in &amp; check-out">Arrivée et départ</h2></div>
+
+    <div class="carte">
+      <h3 data-fr="Arrivée" data-en="Check-in">Arrivée</h3>
+      <div class="info"><span data-fr="Arrivée à partir de" data-en="Check-in from">Arrivée à partir de</span><span class="valeur">16h00</span></div>
+      <div class="info"><span data-fr="Adresse" data-en="Address">Adresse</span><span class="valeur" data-fr="12 rue Exemple (fictive)<br>78100 Saint-Germain-en-Laye" data-en="12 rue Exemple (fictional)<br>78100 Saint-Germain-en-Laye">12 rue Exemple (fictive)<br>78100 Saint-Germain-en-Laye</span></div>
+      <p class="doux petit" style="margin-top:12px"
+         data-fr="🗝️ <strong>Boîte à clés</strong> : elle se trouve à droite de la porte d'entrée de l'immeuble. Le code est envoyé par message la veille de votre arrivée. Tournez les molettes, ouvrez, prenez la clé, puis refermez et brouillez le code."
+         data-en="🗝️ <strong>Key box</strong>: located to the right of the building's front door. The code is sent by message the day before your arrival. Turn the dials, open, take the key, then close it and scramble the code.">
+        🗝️ <strong>Boîte à clés</strong> : elle se trouve à droite de la porte d'entrée de l'immeuble. Le code est envoyé par message la veille de votre arrivée. Tournez les molettes, ouvrez, prenez la clé, puis refermez et brouillez le code.
+      </p>
+      <p class="doux petit"
+         data-fr="Arrivée tardive (après 22h) ? Prévenez-nous, aucun problème, l'accès est autonome."
+         data-en="Arriving late (after 10 pm)? Just let us know, no problem, check-in is self-service.">
+        Arrivée tardive (après 22h) ? Prévenez-nous, aucun problème, l'accès est autonome.
+      </p>
+    </div>
+
+    <div class="carte">
+      <h3 data-fr="Départ" data-en="Check-out">Départ</h3>
+      <div class="info"><span data-fr="Départ avant" data-en="Check-out before">Départ avant</span><span class="valeur">11h00</span></div>
+      <p class="doux petit" style="margin-top:10px" data-fr="Avant de partir, merci de vérifier (cochez au fur et à mesure) :"
+         data-en="Before leaving, please check (tick as you go):">Avant de partir, merci de vérifier (cochez au fur et à mesure) :</p>
+      <!-- CHECKLIST DE DÉPART : une ligne = un <label> -->
+      <label class="check"><input type="checkbox"><span data-fr="Faire la vaisselle et la ranger" data-en="Wash and put away the dishes">Faire la vaisselle et la ranger</span></label>
+      <label class="check"><input type="checkbox"><span data-fr="Jeter les poubelles dans le local poubelles de l'immeuble" data-en="Take the rubbish to the building's bin room">Jeter les poubelles dans le local poubelles de l'immeuble</span></label>
+      <label class="check"><input type="checkbox"><span data-fr="Éteindre les lumières, le chauffage et les appareils" data-en="Turn off lights, heating and appliances">Éteindre les lumières, le chauffage et les appareils</span></label>
+      <label class="check"><input type="checkbox"><span data-fr="Fermer les fenêtres" data-en="Close the windows">Fermer les fenêtres</span></label>
+      <label class="check"><input type="checkbox"><span data-fr="Vérifier de ne rien oublier (chargeurs, papiers…)" data-en="Make sure you haven't forgotten anything (chargers, papers…)">Vérifier de ne rien oublier (chargeurs, papiers…)</span></label>
+      <label class="check"><input type="checkbox"><span data-fr="Remettre la clé dans la boîte à clés et brouiller le code" data-en="Put the key back in the key box and scramble the code">Remettre la clé dans la boîte à clés et brouiller le code</span></label>
+      <p class="doux petit" data-fr="Merci, et bon retour ! 🙏" data-en="Thank you, and safe travels! 🙏">Merci, et bon retour ! 🙏</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. RÈGLES DU LOGEMENT
+       ===================================================================== -->
+  <section id="regles">
+    <div class="titre-section"><span class="icone">📋</span><h2 data-fr="Règles du logement" data-en="House rules">Règles du logement</h2></div>
+    <div class="carte">
+      <ul class="propre">
+        <li><span class="puce">🚭</span><span data-fr="Il est interdit de fumer ou vapoter à l'intérieur." data-en="No smoking or vaping indoors.">Il est interdit de fumer ou vapoter à l'intérieur.</span></li>
+        <li><span class="puce">🎉</span><span data-fr="Pas de fête ni d'événement." data-en="No parties or events.">Pas de fête ni d'événement.</span></li>
+        <li><span class="puce">🌙</span><span data-fr="Merci de respecter le calme de 22h à 8h (voisins)." data-en="Please keep quiet between 10 pm and 8 am (neighbours).">Merci de respecter le calme de 22h à 8h (voisins).</span></li>
+        <li><span class="puce">🐾</span><span data-fr="Les animaux ne sont pas acceptés." data-en="Pets are not allowed.">Les animaux ne sont pas acceptés.</span></li>
+        <li><span class="puce">👥</span><span data-fr="2 voyageurs maximum, pas de visiteurs non déclarés." data-en="Maximum 2 guests, no undeclared visitors.">2 voyageurs maximum, pas de visiteurs non déclarés.</span></li>
+        <li><span class="puce">🗑️</span><span data-fr="Merci de trier les déchets (poubelle jaune pour les emballages)." data-en="Please sort your waste (yellow bin for packaging).">Merci de trier les déchets (poubelle jaune pour les emballages).</span></li>
+        <li><span class="puce">🔧</span><span data-fr="En cas de casse ou de problème, prévenez-nous, on trouve toujours une solution." data-en="If something breaks or goes wrong, let us know – we can always find a solution.">En cas de casse ou de problème, prévenez-nous, on trouve toujours une solution.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. ÉQUIPEMENTS (modes d'emploi dépliables)
+       ===================================================================== -->
+  <section id="equipements">
+    <div class="titre-section"><span class="icone">🛠️</span><h2 data-fr="Équipements" data-en="Amenities">Équipements</h2></div>
+    <div class="carte">
+      <p class="doux petit" data-fr="Touchez un équipement pour voir son mode d'emploi." data-en="Tap an item to see how to use it.">Touchez un équipement pour voir son mode d'emploi.</p>
+
+      <details open>
+        <summary data-fr="🔥 Chauffage" data-en="🔥 Heating">🔥 Chauffage</summary>
+        <p data-fr="Les radiateurs électriques se règlent avec la molette : position 3 pour une température confortable (environ 20 °C). Merci de baisser le chauffage quand vous sortez et au départ."
+           data-en="The electric radiators are adjusted with the dial: position 3 for a comfortable temperature (around 20 °C). Please turn the heating down when you go out and when you leave.">
+          Les radiateurs électriques se règlent avec la molette : position 3 pour une température confortable (environ 20 °C). Merci de baisser le chauffage quand vous sortez et au départ.</p>
+      </details>
+
+      <details>
+        <summary data-fr="🧺 Machine à laver" data-en="🧺 Washing machine">🧺 Machine à laver</summary>
+        <p data-fr="Dans la salle de bain. Mettez le linge, ajoutez une dosette (dans le placard sous l'évier), choisissez le programme « Coton 40° » et appuyez sur Départ. Lessive fournie."
+           data-en="In the bathroom. Load the laundry, add a detergent pod (in the cupboard under the sink), select the “Cotton 40°” programme and press Start. Detergent provided.">
+          Dans la salle de bain. Mettez le linge, ajoutez une dosette (dans le placard sous l'évier), choisissez le programme « Coton 40° » et appuyez sur Départ. Lessive fournie.</p>
+      </details>
+
+      <details>
+        <summary data-fr="☕ Cafetière (capsules)" data-en="☕ Coffee machine (capsules)">☕ Cafetière (capsules)</summary>
+        <p data-fr="Remplissez le réservoir d'eau, insérez une capsule, placez une tasse et appuyez sur le bouton. Quelques capsules de bienvenue sont offertes. Bouilloire et thé également à disposition."
+           data-en="Fill the water tank, insert a capsule, place a cup and press the button. A few welcome capsules are provided. Kettle and tea are also available.">
+          Remplissez le réservoir d'eau, insérez une capsule, placez une tasse et appuyez sur le bouton. Quelques capsules de bienvenue sont offertes. Bouilloire et thé également à disposition.</p>
+      </details>
+
+      <details>
+        <summary data-fr="📺 Télévision" data-en="📺 TV">📺 Télévision</summary>
+        <p data-fr="Allumez avec la télécommande. La TV est connectée : ouvrez Netflix, YouTube ou Prime Video depuis l'écran d'accueil et connectez-vous avec votre propre compte. Pensez à vous déconnecter au départ."
+           data-en="Turn it on with the remote. The TV is a smart TV: open Netflix, YouTube or Prime Video from the home screen and sign in with your own account. Please sign out when you leave.">
+          Allumez avec la télécommande. La TV est connectée : ouvrez Netflix, YouTube ou Prime Video depuis l'écran d'accueil et connectez-vous avec votre propre compte. Pensez à vous déconnecter au départ.</p>
+      </details>
+
+      <details>
+        <summary data-fr="🍳 Cuisine" data-en="🍳 Kitchen">🍳 Cuisine</summary>
+        <p data-fr="Plaques à induction, four, micro-ondes, réfrigérateur, vaisselle et ustensiles. Sel, poivre, huile et épices de base sont fournis."
+           data-en="Induction hob, oven, microwave, fridge, dishes and utensils. Salt, pepper, oil and basic spices are provided.">
+          Plaques à induction, four, micro-ondes, réfrigérateur, vaisselle et ustensiles. Sel, poivre, huile et épices de base sont fournis.</p>
+      </details>
+
+      <details>
+        <summary data-fr="🚿 Salle de bain" data-en="🚿 Bathroom">🚿 Salle de bain</summary>
+        <p data-fr="Serviettes, savon et gel douche fournis. Sèche-cheveux dans le tiroir sous le lavabo."
+           data-en="Towels, soap and shower gel provided. Hair dryer in the drawer under the sink.">
+          Serviettes, savon et gel douche fournis. Sèche-cheveux dans le tiroir sous le lavabo.</p>
+      </details>
+
+      <details>
+        <summary data-fr="🔌 Prises et électricité" data-en="🔌 Plugs &amp; electricity">🔌 Prises et électricité</summary>
+        <p data-fr="Prises françaises (type E, 230 V). Si le courant saute, le tableau électrique est dans l'entrée : remontez le disjoncteur."
+           data-en="French sockets (type E, 230 V). If the power trips, the electrical panel is in the entrance: switch the breaker back on.">
+          Prises françaises (type E, 230 V). Si le courant saute, le tableau électrique est dans l'entrée : remontez le disjoncteur.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. TRANSPORTS (infos réelles, vérifiées en décembre 2026)
+       ===================================================================== -->
+  <section id="transports">
+    <div class="titre-section"><span class="icone">🚆</span><h2 data-fr="Transports" data-en="Transport">Transports</h2></div>
+
+    <div class="carte">
+      <h3>🚆 RER A – <span data-fr="gare de Saint-Germain-en-Laye" data-en="Saint-Germain-en-Laye station">gare de Saint-Germain-en-Laye</span></h3>
+      <p class="doux petit" data-fr="La gare est en plein centre, sous l'esplanade du château. Le RER A va directement vers Paris."
+         data-en="The station is right in the centre, under the château esplanade. RER A goes directly to Paris.">
+        La gare est en plein centre, sous l'esplanade du château. Le RER A va directement vers Paris.</p>
+      <div class="info"><span>La Défense</span><span class="valeur">≈ 20 min</span></div>
+      <div class="info"><span>Paris – Charles de Gaulle–Étoile</span><span class="valeur">≈ 24 min</span></div>
+      <div class="info"><span>Paris – Châtelet–Les Halles</span><span class="valeur">≈ 30 min</span></div>
+      <p class="doux petit" data-fr="La gare est en zone 4 : un ticket Paris–centre ne suffit pas, prenez un ticket adapté à la zone."
+         data-en="The station is in fare zone 4: a central-Paris ticket is not enough, buy a ticket valid for this zone.">
+        La gare est en zone 4 : un ticket Paris–centre ne suffit pas, prenez un ticket adapté à la zone.</p>
+      <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gare+RER+Saint-Germain-en-Laye">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+    </div>
+
+    <div class="carte">
+      <h3>🚊 <span data-fr="Tramway T13" data-en="Tram T13">Tramway T13</span></h3>
+      <p class="doux petit" data-fr="Arrêt « Saint-Germain-en-Laye Château », en correspondance avec le RER A. Il dessert notamment Saint-Nom-la-Bretèche (ligne L) et Saint-Cyr (RER C, lignes N et U). Attention : il faut un ticket Bus-Tram (le ticket Métro-Train-RER n'est pas valable sur le T13)."
+         data-en="“Saint-Germain-en-Laye Château” stop, connecting with RER A. It serves Saint-Nom-la-Bretèche (line L) and Saint-Cyr (RER C, lines N and U). Note: you need a Bus-Tram ticket (the Metro-Train-RER ticket is not valid on T13).">
+        Arrêt « Saint-Germain-en-Laye Château », en correspondance avec le RER A. Il dessert notamment Saint-Nom-la-Bretèche (ligne L) et Saint-Cyr (RER C, lignes N et U). Attention : il faut un ticket Bus-Tram (le ticket Métro-Train-RER n'est pas valable sur le T13).</p>
+    </div>
+
+    <div class="carte">
+      <h3>🚌 <span data-fr="Bus" data-en="Buses">Bus</span></h3>
+      <p class="doux petit" data-fr="De nombreuses lignes de bus partent de la gare (arrêts « Gare de Saint-Germain-en-Laye » et « Rue Thiers »), par exemple le 259 vers La Défense et Saint-Cloud. La nuit, le Noctilien N153 dessert la gare."
+         data-en="Many bus lines leave from the station (stops “Gare de Saint-Germain-en-Laye” and “Rue Thiers”), for example line 259 to La Défense and Saint-Cloud. At night, the Noctilien N153 night bus serves the station.">
+        De nombreuses lignes de bus partent de la gare (arrêts « Gare de Saint-Germain-en-Laye » et « Rue Thiers »), par exemple le 259 vers La Défense et Saint-Cloud. La nuit, le Noctilien N153 dessert la gare.</p>
+    </div>
+
+    <div class="carte">
+      <h3>🅿️ <span data-fr="Parkings" data-en="Parking">Parkings</span></h3>
+      <ul class="propre">
+        <li><span class="puce">🏢</span><span data-fr="<strong>Parking Centre-château</strong> (proche RER) – 26 place du Général-de-Gaulle, 1 108 places."
+             data-en="<strong>Centre-château car park</strong> (near the RER) – 26 place du Général-de-Gaulle, 1,108 spaces."><strong>Parking Centre-château</strong> (proche RER) – 26 place du Général-de-Gaulle, 1 108 places.</span></li>
+        <li><span class="puce">🏢</span><span data-fr="<strong>Parking du Marché-Neuf</strong> – 1 place du Marché-Neuf, 415 places."
+             data-en="<strong>Marché-Neuf car park</strong> – 1 place du Marché-Neuf, 415 spaces."><strong>Parking du Marché-Neuf</strong> – 1 place du Marché-Neuf, 415 places.</span></li>
+        <li><span class="puce">🚗</span><span data-fr="Dans la rue : payant du lundi au samedi de 9h à 19h, gratuit le dimanche et les jours fériés. 30 minutes gratuites par jour en enregistrant sa plaque."
+             data-en="On-street: paid Monday to Saturday 9 am–7 pm, free on Sundays and public holidays. 30 free minutes per day by registering your number plate.">Dans la rue : payant du lundi au samedi de 9h à 19h, gratuit le dimanche et les jours fériés. 30 minutes gratuites par jour en enregistrant sa plaque.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. BONNES ADRESSES (lieux réels, vérifiés en décembre 2026)
+       Pour ajouter un lieu : copiez une carte <div class="carte"> ... </div>
+       et changez le lien Google Maps (remplacez les espaces par des +).
+       ===================================================================== -->
+  <section id="adresses">
+    <div class="titre-section"><span class="icone">📍</span><h2 data-fr="Bonnes adresses" data-en="Local tips">Bonnes adresses</h2></div>
+
+    <div class="carte">
+      <div class="lieu-tete"><span class="icone">🏰</span><div>
+        <span class="tag" data-fr="À visiter" data-en="Sightseeing">À visiter</span>
+        <h3>Château &amp; Musée d'Archéologie nationale</h3>
+        <p class="doux petit" data-fr="Le château royal abrite le musée d'Archéologie nationale, à 1 minute de la gare RER. Musée ouvert de 10h à 17h, fermé le mardi. Le domaine (parc) est en accès libre."
+           data-en="The royal château houses the National Archaeology Museum, 1 minute from the RER station. Museum open 10 am–5 pm, closed on Tuesdays. The grounds (park) are free to enter.">
+          Le château royal abrite le musée d'Archéologie nationale, à 1 minute de la gare RER. Musée ouvert de 10h à 17h, fermé le mardi. Le domaine (parc) est en accès libre.</p>
+        <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+d%27Arch%C3%A9ologie+nationale+Saint-Germain-en-Laye">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+      </div></div>
+    </div>
+
+    <div class="carte">
+      <div class="lieu-tete"><span class="icone">🌅</span><div>
+        <span class="tag" data-fr="Promenade" data-en="Walk">Promenade</span>
+        <h3>La Grande Terrasse (Terrasse Le Nôtre)</h3>
+        <p class="doux petit" data-fr="Chef-d'œuvre d'André Le Nôtre pour Louis XIV, longue de près de 2 km, avec une vue superbe sur la vallée de la Seine et l'ouest parisien. Parfaite au coucher du soleil."
+           data-en="A masterpiece by André Le Nôtre for Louis XIV, almost 2 km long, with a superb view over the Seine valley and western Paris. Perfect at sunset.">
+          Chef-d'œuvre d'André Le Nôtre pour Louis XIV, longue de près de 2 km, avec une vue superbe sur la vallée de la Seine et l'ouest parisien. Parfaite au coucher du soleil.</p>
+        <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Grande+Terrasse+de+Saint-Germain-en-Laye">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+      </div></div>
+    </div>
+
+    <div class="carte">
+      <div class="lieu-tete"><span class="icone">🌳</span><div>
+        <span class="tag" data-fr="Nature" data-en="Nature">Nature</span>
+        <h3>Forêt de Saint-Germain-en-Laye</h3>
+        <p class="doux petit" data-fr="Le « poumon vert » de la région : 3 553 hectares de forêt, accessibles à pied depuis le centre-ville. Idéal pour une balade ou un footing."
+           data-en="The region's “green lung”: 3,553 hectares of forest, reachable on foot from the town centre. Ideal for a walk or a run.">
+          Le « poumon vert » de la région : 3 553 hectares de forêt, accessibles à pied depuis le centre-ville. Idéal pour une balade ou un footing.</p>
+        <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=For%C3%AAt+de+Saint-Germain-en-Laye">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+      </div></div>
+    </div>
+
+    <div class="carte">
+      <div class="lieu-tete"><span class="icone">🧺</span><div>
+        <span class="tag" data-fr="Marché" data-en="Market">Marché</span>
+        <h3>Marché central – place du Marché-Neuf</h3>
+        <p class="doux petit" data-fr="Mardi et vendredi de 8h30 à 13h, dimanche de 8h30 à 13h30. Fruits, légumes, fromages, produits frais…"
+           data-en="Tuesday and Friday 8:30 am–1 pm, Sunday 8:30 am–1:30 pm. Fruit, vegetables, cheese, fresh produce…">
+          Mardi et vendredi de 8h30 à 13h, dimanche de 8h30 à 13h30. Fruits, légumes, fromages, produits frais…</p>
+        <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=March%C3%A9+place+du+March%C3%A9-Neuf+Saint-Germain-en-Laye">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+      </div></div>
+    </div>
+
+    <div class="carte">
+      <div class="lieu-tete"><span class="icone">🥖</span><div>
+        <span class="tag" data-fr="Boulangerie" data-en="Bakery">Boulangerie</span>
+        <h3>La Tradition by Elio &amp; Franck</h3>
+        <p class="doux petit" data-fr="46 rue de Poissy. Boulangerie-pâtisserie du centre-ville, 1er prix de la meilleure baguette de tradition des Yvelines 2026."
+           data-en="46 rue de Poissy. Bakery and pastry shop in the town centre, winner of the 2026 best traditional baguette award for the Yvelines.">
+          46 rue de Poissy. Boulangerie-pâtisserie du centre-ville, 1er prix de la meilleure baguette de tradition des Yvelines 2026.</p>
+        <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=La+Tradition+by+Elio+%26+Franck+46+rue+de+Poissy+Saint-Germain-en-Laye">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+      </div></div>
+    </div>
+
+    <div class="carte">
+      <div class="lieu-tete"><span class="icone">☕</span><div>
+        <span class="tag" data-fr="Café" data-en="Coffee">Café</span>
+        <h3>Café Noly</h3>
+        <p class="doux petit" data-fr="2 rue de Poissy. Coffee shop de spécialité, café torréfié localement et pâtisseries maison."
+           data-en="2 rue de Poissy. Speciality coffee shop, locally roasted coffee and homemade pastries.">
+          2 rue de Poissy. Coffee shop de spécialité, café torréfié localement et pâtisseries maison.</p>
+        <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Noly+2+rue+de+Poissy+Saint-Germain-en-Laye">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+      </div></div>
+    </div>
+
+    <div class="carte">
+      <div class="lieu-tete"><span class="icone">🍽️</span><div>
+        <span class="tag" data-fr="Bistrot" data-en="Bistro">Bistrot</span>
+        <h3>Chez Lulu</h3>
+        <p class="doux petit" data-fr="22 rue Saint-Pierre. Bistrot à la carte 100 % faite maison, inspirée des recettes de grands-mères."
+           data-en="22 rue Saint-Pierre. Bistro with a fully homemade menu inspired by grandmothers' recipes.">
+          22 rue Saint-Pierre. Bistrot à la carte 100 % faite maison, inspirée des recettes de grands-mères.</p>
+        <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chez+Lulu+22+rue+Saint-Pierre+Saint-Germain-en-Laye">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+      </div></div>
+    </div>
+
+    <div class="carte">
+      <div class="lieu-tete"><span class="icone">🍷</span><div>
+        <span class="tag" data-fr="Restaurant" data-en="Restaurant">Restaurant</span>
+        <h3>Le Manège</h3>
+        <p class="doux petit" data-fr="5 rue Saint-Louis. Cuisine française traditionnelle faite maison, label « Maître-restaurateur », ouvert 7 jours sur 7."
+           data-en="5 rue Saint-Louis. Homemade traditional French cuisine, “Maître-restaurateur” label, open 7 days a week.">
+          5 rue Saint-Louis. Cuisine française traditionnelle faite maison, label « Maître-restaurateur », ouvert 7 jours sur 7.</p>
+        <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Le+Man%C3%A8ge+5+rue+Saint-Louis+Saint-Germain-en-Laye">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+      </div></div>
+    </div>
+
+    <div class="carte">
+      <div class="lieu-tete"><span class="icone">🛒</span><div>
+        <span class="tag" data-fr="Courses" data-en="Groceries">Courses</span>
+        <h3>Monoprix</h3>
+        <p class="doux petit" data-fr="67-71 rue de Pologne. Supermarché ouvert tous les jours (lundi-samedi 8h-20h45, dimanche 9h-19h45)."
+           data-en="67-71 rue de Pologne. Supermarket open every day (Monday–Saturday 8 am–8:45 pm, Sunday 9 am–7:45 pm).">
+          67-71 rue de Pologne. Supermarché ouvert tous les jours (lundi-samedi 8h-20h45, dimanche 9h-19h45).</p>
+        <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Monoprix+rue+de+Pologne+Saint-Germain-en-Laye">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. NUMÉROS UTILES
+       Chaque numéro est un lien "tel:" : sur téléphone, un appui lance l'appel.
+       ===================================================================== -->
+  <section id="urgences">
+    <div class="titre-section"><span class="icone">🆘</span><h2 data-fr="Numéros utiles" data-en="Useful numbers">Numéros utiles</h2></div>
+
+    <!-- Numéro de l'hôte (FICTIF dans la démo) -->
+    <a class="numero" href="tel:+33600000000">
+      <span class="num">📞</span>
+      <span class="desc"><strong data-fr="Votre hôte – Camille" data-en="Your host – Camille">Votre hôte – Camille</strong><span>06 00 00 00 00 · <span data-fr="pour toute question" data-en="for any question">pour toute question</span></span></span>
+      <span class="tel">›</span>
+    </a>
+    <a class="numero urgence" href="tel:112">
+      <span class="num">112</span>
+      <span class="desc"><strong data-fr="Urgences européennes" data-en="European emergency number">Urgences européennes</strong><span data-fr="Numéro d'urgence valable partout en Europe" data-en="Emergency number valid across Europe">Numéro d'urgence valable partout en Europe</span></span>
+      <span class="tel">›</span>
+    </a>
+    <a class="numero urgence" href="tel:15">
+      <span class="num">15</span>
+      <span class="desc"><strong>SAMU</strong><span data-fr="Urgences médicales" data-en="Medical emergencies">Urgences médicales</span></span>
+      <span class="tel">›</span>
+    </a>
+    <a class="numero urgence" href="tel:17">
+      <span class="num">17</span>
+      <span class="desc"><strong data-fr="Police / Gendarmerie" data-en="Police">Police / Gendarmerie</strong><span data-fr="Vol, agression, danger" data-en="Theft, assault, danger">Vol, agression, danger</span></span>
+      <span class="tel">›</span>
+    </a>
+    <a class="numero urgence" href="tel:18">
+      <span class="num">18</span>
+      <span class="desc"><strong data-fr="Pompiers" data-en="Fire brigade">Pompiers</strong><span data-fr="Incendie, accident, secours" data-en="Fire, accident, rescue">Incendie, accident, secours</span></span>
+      <span class="tel">›</span>
+    </a>
+    <a class="numero" href="tel:114">
+      <span class="num">114</span>
+      <span class="desc"><strong data-fr="Urgences par SMS" data-en="Emergency by SMS">Urgences par SMS</strong><span data-fr="Pour les personnes sourdes ou malentendantes" data-en="For deaf or hard-of-hearing people">Pour les personnes sourdes ou malentendantes</span></span>
+      <span class="tel">›</span>
+    </a>
+    <a class="numero" href="tel:3237">
+      <span class="num">3237</span>
+      <span class="desc"><strong data-fr="Pharmacie de garde" data-en="On-duty pharmacy">Pharmacie de garde</strong><span data-fr="Trouver une pharmacie ouverte la nuit ou le dimanche" data-en="Find a pharmacy open at night or on Sunday">Trouver une pharmacie ouverte la nuit ou le dimanche</span></span>
+      <span class="tel">›</span>
+    </a>
+
+    <!-- Hôpital réel le plus proche -->
+    <div class="carte">
+      <h3>🏥 <span data-fr="Hôpital" data-en="Hospital">Hôpital</span></h3>
+      <p class="doux petit" data-fr="<strong>Centre de consultations urgentes adultes</strong> (9h-18h)<br>20 rue Armagis, Saint-Germain-en-Laye · 01 39 27 40 50"
+         data-en="<strong>Adult urgent care centre</strong> (9 am–6 pm)<br>20 rue Armagis, Saint-Germain-en-Laye · 01 39 27 40 50">
+        <strong>Centre de consultations urgentes adultes</strong> (9h-18h)<br>20 rue Armagis, Saint-Germain-en-Laye · 01 39 27 40 50</p>
+      <p class="doux petit" data-fr="<strong>Urgences 24h/24</strong> – Centre hospitalier de Poissy<br>10 rue du Champ-Gaillard, Poissy · 01 39 27 51 18"
+         data-en="<strong>24/7 emergency department</strong> – Poissy hospital<br>10 rue du Champ-Gaillard, Poissy · 01 39 27 51 18">
+        <strong>Urgences 24h/24</strong> – Centre hospitalier de Poissy<br>10 rue du Champ-Gaillard, Poissy · 01 39 27 51 18</p>
+      <a class="lien-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Centre+hospitalier+Poissy+Saint-Germain-en-Laye+urgences">📍 <span data-fr="Voir sur Google Maps" data-en="View on Google Maps">Voir sur Google Maps</span></a>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PIED DE PAGE
+       ===================================================================== -->
+  <footer>
+    <p style="font-size:26px;margin:0 0 6px">🏡</p>
+    <p data-fr="Merci de votre visite, bon séjour à Saint-Germain-en-Laye !" data-en="Thank you for staying, enjoy Saint-Germain-en-Laye!">Merci de votre visite, bon séjour à Saint-Germain-en-Laye !</p>
+    <span class="bandeau">Livret réalisé par Aksil – livret de démonstration</span>
+  </footer>
+
+</div>
+
+<script>
+  /* =====================================================================
+     JAVASCRIPT
+     ===================================================================== */
+
+  /* ---------- 1. Bouton « Copier le mot de passe » ---------- */
+  const btnCopier = document.getElementById("btnCopier");
+  btnCopier.addEventListener("click", async function () {
+    const motDePasse = document.getElementById("wifiMdp").textContent.trim();
+    try {
+      // Méthode moderne (fonctionne en https, donc une fois le livret en ligne)
+      await navigator.clipboard.writeText(motDePasse);
+    } catch (e) {
+      // Méthode de secours (utile si on ouvre le fichier en local)
+      const zone = document.createElement("textarea");
+      zone.value = motDePasse;
+      document.body.appendChild(zone);
+      zone.select();
+      document.execCommand("copy");
+      document.body.removeChild(zone);
+    }
+    // On affiche « Copié ! » pendant 2 secondes
+    const texte = btnCopier.querySelector("span");
+    const avant = texte.textContent;
+    texte.textContent = (langue === "en") ? "Copied!" : "Copié !";
+    btnCopier.classList.add("ok");
+    setTimeout(function () {
+      texte.textContent = (langue === "en") ? "Copy password" : "Copier le mot de passe";
+      btnCopier.classList.remove("ok");
+    }, 2000);
+  });
+
+  /* ---------- 2. Bascule FR / EN ----------
+     Chaque texte traduit a deux attributs : data-fr="..." et data-en="..."
+     Pour traduire un nouveau texte, ajoutez ces deux attributs sur la balise. */
+  let langue = "fr";
+  const btnLangue = document.getElementById("btnLangue");
+
+  function appliquerLangue(nouvelleLangue) {
+    langue = nouvelleLangue;
+    document.documentElement.lang = langue;
+    // On remplace le contenu de chaque élément traduit
+    document.querySelectorAll("[data-fr]").forEach(function (el) {
+      el.innerHTML = el.getAttribute("data-" + langue);
+    });
+    // Le bouton affiche la langue vers laquelle on peut basculer
+    btnLangue.textContent = (langue === "fr") ? "🇬🇧 English" : "🇫🇷 Français";
+  }
+
+  btnLangue.addEventListener("click", function () {
+    appliquerLangue(langue === "fr" ? "en" : "fr");
+  });
+</script>
+</body>
+</html>

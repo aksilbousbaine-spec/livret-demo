@@ -1,0 +1,26 @@
+LIVRET DE DÉMO – mode d'emploi
+=============================
+
+1) Voir le livret : ouvre index.html dans ton navigateur (double-clic).
+   Pour modifier les textes : ouvre index.html avec un éditeur de texte.
+   Les infos du logement (wifi, horaires, hôte...) sont dans le HTML, avec des
+   commentaires en français qui indiquent où changer quoi.
+   Les textes traduits ont deux attributs : data-fr="..." et data-en="...".
+   Si tu changes un texte, pense à changer les deux.
+
+2) QR code : qr-exemple.png pointe vers une URL D'EXEMPLE
+   (https://aksilbousbaine-spec.github.io/livret-demo/) qui n'existe pas encore.
+   Une fois le livret en ligne, régénère le QR avec la vraie adresse :
+     - en ligne, gratuit : https://www.qr-code-generator.com ou équivalent
+     - ou avec le script (sur un PC où Python + la librairie qrcode sont installés) :
+         pip install "qrcode[pil]"
+         python3 generer-qr.py https://TON-ADRESSE-EN-LIGNE/ qr-final.png
+
+3) Mettre le livret en ligne gratuitement (au choix) :
+   - GitHub Pages : crée un compte GitHub, un dépôt "livret-demo", envoie index.html,
+     puis active Settings > Pages. L'adresse sera https://TON-PSEUDO.github.io/livret-demo/
+   - Netlify Drop (https://app.netlify.com/drop) : glisse le dossier, tu obtiens un lien.
+   Pour un vrai client, fais un dossier par logement (ex. /studio-dupont/).
+
+4) Aperçus : apercu-1.png ... apercu-6.png (version FR), apercu-en-*.png (version EN),
+   apercu-pleine-page.png (toute la page).
